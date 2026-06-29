@@ -1,0 +1,6 @@
+name: salesforce
+version: 1.0.0
+description: Salesforce — SOQL query and record create via simple-salesforce.
+hidden: true
+dependencies:
+  - simple-salesforce

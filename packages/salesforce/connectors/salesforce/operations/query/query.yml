@@ -1,0 +1,16 @@
+kind: python_service
+id: common.connectors.salesforce.query
+name: Salesforce — SOQL query
+description: Run a SOQL query (paginated automatically).
+script: connectors/salesforce/operations/query/query.py
+input:
+  salesforce_alias: { type: string, required: true, description: Salesforce connector instance alias. }
+  soql: { type: string, required: true, description: SOQL query (e.g. SELECT Id, Name FROM Account). }
+output:
+  totalSize: { type: integer }
+  records: { type: any, description: Array of records. }
+ui:
+  mode: form
+  operation: query
+  fields:
+    - { name: soql, label: SOQL, type: code, required: true }

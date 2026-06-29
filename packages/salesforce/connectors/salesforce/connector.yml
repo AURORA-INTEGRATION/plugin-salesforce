@@ -1,0 +1,45 @@
+kind: connector
+id: common.connectors.salesforce
+type: salesforce
+name: Salesforce
+description: Salesforce — SOQL query and record create via simple-salesforce.
+icon: Cloud
+fields:
+  instance_url:
+    type: string
+    required: false
+    description: Instance URL (with access_token auth). e.g. https://xxx.my.salesforce.com
+  access_token:
+    type: string
+    required: false
+    secret: true
+    description: OAuth access token (session id). Use with instance_url.
+  username:
+    type: string
+    required: false
+    description: Username (password auth).
+  password:
+    type: string
+    required: false
+    secret: true
+    description: Password (password auth).
+  security_token:
+    type: string
+    required: false
+    secret: true
+    description: Security token (password auth).
+  domain:
+    type: string
+    required: false
+    default: login
+    description: login or test (sandbox).
+
+# ── Studio metadata (ignored by the engine validator) ──
+client: connectors/salesforce/client.py
+operations:
+  - common.connectors.salesforce.query
+  - common.connectors.salesforce.createRecord
+ui:
+  color: "#00a1e0"
+  group: CRM
+  menu: Salesforce

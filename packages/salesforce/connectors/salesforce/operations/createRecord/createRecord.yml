@@ -1,0 +1,19 @@
+kind: python_service
+id: common.connectors.salesforce.createRecord
+name: Salesforce — Create record
+description: Create an sObject record (e.g. Account, Contact) from a fields object.
+script: connectors/salesforce/operations/createRecord/createRecord.py
+input:
+  salesforce_alias: { type: string, required: true, description: Salesforce connector instance alias. }
+  sobject: { type: string, required: true, description: sObject API name (Account, Contact, Lead...). }
+  data: { type: object, required: true, description: Field values. }
+output:
+  id: { type: string, description: Created record id. }
+  success: { type: boolean }
+  errors: { type: any }
+ui:
+  mode: form
+  operation: createRecord
+  fields:
+    - { name: sobject, label: sObject, type: text, required: true }
+    - { name: data, label: Data (JSON), type: code, language: json, required: true }
